@@ -128,36 +128,26 @@ $env:Path = "C:\Program Files\Huawei\DevEco Studio\jbr\bin;C:\Program Files\Huaw
 
 > **目录约定**：运行截图保存到 `docs/screenshots/`，录屏保存到 `docs/recording/`（或上传网盘/哔哩哔哩后在下方给出链接）。
 
-**当前状态说明**：本机 DevEco Studio 5.0.5 已安装且工程编译、29 条单元测试均已通过，但本机 **未下载 HarmonyOS 模拟器镜像、也未连接真机**，因此仓库中尚未包含设备运行时的截图与录屏（不以示意图冒充实机截图）。请在 DevEco Studio 中启动模拟器或连接真机后按下列清单补录（约 3 分钟）：
+**当前状态说明**：工程编译、29 条单元测试全部通过，并已在 **HarmonyOS 本地模拟器（手机镜像 API 17，`127.0.0.1:5555`，`emulator 5.0.1.121`）** 上通过 `hdc install` 安装 `entry-default-unsigned.hap` 实际运行：用 `hdc shell uitest` 注入真实点击/滑动/文本输入驱动完整流程，用 `snapshot_display` 截取设备原生屏幕（1260×2720），截图与录屏均为真实运行画面，未用示意图替代。
 
-| 文件建议名 | 画面 | 操作要点 |
+| 文件 | 画面 | 实测内容 |
 | --- | --- | --- |
-| `docs/screenshots/01-list-empty.png` | 首次启动空状态 | 截图 |
-| `docs/screenshots/02-create-sheet.png` | 新建方案弹层（选中底图） | 点「＋ 新建」填名称选底图 |
-| `docs/screenshots/03-editor-clean.png` | 编辑页无冲突状态 | 添加床、书桌、椅子、绿植后截图 |
-| `docs/screenshots/04-conflict.png` | 冲突状态 | 把书桌拖到床上，待红色虚线与横幅出现 |
-| `docs/screenshots/05-selected-rotate.png` | 选中物件 + 缩放手柄 / 旋转手柄 | 选中沙发并旋转到 30° 左右 |
-| `docs/screenshots/06-auto-resolved.png` | 自动避让后无冲突 | 点「自动避让」后截图 |
-| `docs/screenshots/07-list-three.png` | 列表页 3 份方案卡片 + 继续编辑卡片 | 返回列表页截图 |
-| `docs/recording/demo.mp4` | **真实录屏（60–120 秒）** | 新建 → 选物件 → 拖动/缩放/旋转 → 制造冲突 → 自动避让 → 撤销/重做 → 保存 → 杀进程 → 重启恢复 → 打开继续编辑 |
+| `docs/screenshots/01_list_empty.jpg` | 首次启动空状态 | 「空间造物局 STUDIO」+ 虚线占位 +「＋ 新建第一份方案」 |
+| `docs/screenshots/02_create_sheet.jpg` | 新建方案弹层 | 输入名称「宿舍·开学版」，三张底图卡片可选 |
+| `docs/screenshots/03_editor_clean.jpg` | 编辑页无冲突 | 添加单人床/书桌/椅子/衣柜/置物架后「物件 5 · 无冲突」 |
+| `docs/screenshots/04_conflict.jpg` | 冲突状态 | 书桌拖到床上：红色虚线 +「!」角标 +「● 冲突 1」+ 横幅 |
+| `docs/screenshots/05_selected_rotate.jpg` | 选中 + 手柄 + 旋转 | 沙发选中态，四角白色缩放手柄、顶部 ↻ 手柄，连点两次 ↻15° 到 30° |
+| `docs/screenshots/06_auto_resolved.jpg` | 自动避让后无冲突 | 书桌移到北墙、沙发移到左下，「无冲突」 |
+| `docs/screenshots/07_list_three.jpg` | 列表 3 份方案 | 宿舍·开学版（6 件）、社团招新展位（2 件）、沙龙围坐（2 件）+「继续编辑」卡片 + 真实缩略图 |
+| `docs/screenshots/08_restart_restore.jpg` | 杀进程重启恢复 | `aa force-stop` 后重新打开，3 份方案仍在 |
+| `docs/screenshots/09_continue_edit.jpg` | 重启后继续编辑 | 打开「宿舍·开学版」，拖动书桌后「已自动保存 23:43」且无冲突 |
+| `docs/recording/demo.mp4` | **真实录屏（1 分 03 秒，1260×2720，15fps，H.264）** | 空列表 → 新建并输入名称 → 添加 5 件物件 → 拖书桌到床上产生冲突 → 自动避让 → 撤销（冲突恢复）→ 重做（无冲突）→ 返回列表 → 杀进程回桌面 → 重启恢复 → 继续编辑拖动书桌 |
 
-录屏脚本（照着做即可覆盖全部验收点）：
+录屏录制方式：在模拟器上按上述顺序真实操作，同时以约 1.55 帧/秒连续抓取设备屏幕（`snapshot_display`），事后按真实时间轴用 ffmpeg 以 15fps 编码为 mp4（无配音，纯屏幕录制）。
 
-1. 打开 App（展示列表空状态）→ 点「＋ 新建」→ 输入「宿舍·开学版」→ 选「四人间宿舍」→「开始布置」。
-2. 点 单人床、书桌、椅子、衣柜、绿植（展示自动落位与自动切换选中面板）。
-3. 拖动书桌到床上 → 出现红色冲突标记与横幅（停顿 1 秒展示）。
-4. 拖书桌出左边界 → 被挡住并提示「已到达边界」。
-5. 把书桌拖回空处 → 冲突消失。
-6. 选中沙发 → 拖角点缩小 → 拖 ↻ 手柄旋转 → 点「↻ 15°」按钮。
-7. 点「撤销」两次、点「重做」一次。
-8. 返回列表 → 再新建「社团招新展位」「沙龙围坐」两份并各加两件物件 → 返回列表展示 3 张卡片。
-9. 重新打开「宿舍·开学版」轻微拖动某物件 → 在系统多任务中上滑杀掉 App。
-10. 重新打开 App → 3 份方案仍在 → 打开「宿舍·开学版」→ 物件数量、位置、角度与退出前一致 → 继续拖动一下物件（证明可继续编辑）。
-
-> 录屏可用 DevEco Studio 模拟器自带录屏，或 Windows 的 `Win + G` / 手机自带录屏。补录后请把下方「录屏链接」替换为实际文件或视频链接。
-
-- 录屏文件 / 链接：*（待补录）*
-- 截图目录：`docs/screenshots/` *（待补录）*
+- 录屏文件：`docs/recording/demo.mp4`
+- 截图目录：`docs/screenshots/`（01 ~ 09 共 9 张）
+- 手工验收 12 项实测结果见 [docs/测试报告.md](docs/测试报告.md) 第 6 节（M-06 边界拖动与重命名/删除等个别子项由单元测试覆盖，其余均在模拟器实测）。
 
 ---
 
@@ -222,8 +212,8 @@ SpaceAtelier/
 │   ├── test-evidence/
 │   │   ├── unit-test-result.txt                  # 29 条 pass 日志摘录
 │   │   └── coverage.log                          # 原始运行日志
-│   ├── screenshots/                              # 运行截图（待补录）
-│   └── recording/                                # 真实录屏（待补录）
+│   ├── screenshots/                              # 9 张真实模拟器截图（01_list_empty.jpg ~ 09_continue_edit.jpg）
+│   └── recording/demo.mp4                        # 真实操作录屏（1 分 03 秒，1260×2720）
 ├── hvigor/hvigor-config.json5
 ├── build-profile.json5
 ├── oh-package.json5
