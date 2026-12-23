@@ -1,0 +1,36 @@
+SpaceAtelier 本地单元测试结果（hvigorw test, isLocalTest=true）
+运行时间：2026-12-23 22:27 (UTC+8)
+运行环境：DevEco Studio 5.0.5 / HarmonyOS SDK 5.0.5(17) / Windows Previewer 运行时
+说明：以下为 coverage.log 中 Hypium 用例结果的原文摘录
+----------------------------------------
+[Hypium][pass]正常：两个矩形明显重叠时 SAT 判定为冲突 ; consuming 0ms
+[Hypium][pass]边界：仅边缘接触或留有 1cm 间隙不算重叠 ; consuming 2ms
+[Hypium][pass]边界：旋转 45° 后按真实轮廓检测，斜角相交也判为冲突 ; consuming 0ms
+[Hypium][pass]边界：点命中检测考虑旋转角度 ; consuming 0ms
+[Hypium][pass]边界：拖动越界被拉回房间内并返回碰壁反馈 ; consuming 3ms
+[Hypium][pass]边界：旋转 90° 后按旋转后的包围盒约束边界 ; consuming 5ms
+[Hypium][pass]边界：角点缩放受最小尺寸与房间最大尺寸限制 ; consuming 1ms
+[Hypium][pass]边界：旋转角度归一化与手柄角度吸附 ; consuming 1ms
+[Hypium][pass]边界：按比例缩放同时受最小尺寸约束且不超过房间 ; consuming 1ms
+[Hypium][pass]边界：网格吸附按 5cm 取整 ; consuming 0ms
+[Hypium][pass]正常：新建方案并添加物件，自动摆放在房间内的空位 ; consuming 21ms
+[Hypium][pass]边界：拖动到房间外会被限制在边界内并标记 clamped ; consuming 5ms
+[Hypium][pass]正常：重叠可被检测，自动避让后冲突消除且可撤销 ; consuming 35ms
+[Hypium][pass]正常：撤销与重做在添加、删除、手势移动之间保持一致 ; consuming 11ms
+[Hypium][pass]边界：撤销/重做栈为空、手势进行中、没有打开方案时均安全返回 false ; consuming 8ms
+[Hypium][pass]边界：手势未产生实际变化时不会写入历史 ; consuming 7ms
+[Hypium][pass]边界：缩放与按钮旋转受尺寸和角度范围约束 ; consuming 6ms
+[Hypium][pass]边界：拖动旋转手柄可旋转物件并按 15° 吸附 ; consuming 4ms
+[Hypium][pass]异常：空名称、超长名称、未知底图、未知物件、不存在的方案都被正确处理 ; consuming 0ms
+[Hypium][pass]异常：未打开方案时添加物件抛错，删除/重命名/打开不存在的 id 返回安全结果 ; consuming 1ms
+[Hypium][pass]异常：方案数量达到上限后拒绝继续新建 ; consuming 1ms
+[Hypium][pass]异常：关闭当前方案后继续编辑不会写入旧方案 ; consuming 4ms
+[Hypium][pass]正常：三份方案保存后模拟杀进程重启，方案与物件完整恢复 ; consuming 47ms
+[Hypium][pass]正常：重新打开方案后恢复上次编辑上下文与精确坐标 ; consuming 5ms
+[Hypium][pass]正常：重命名、删除与自动避让的结果在重启后保持 ; consuming 19ms
+[Hypium][pass]正常：手势结束后立即落盘，updatedAt 递增 ; consuming 8ms
+[Hypium][pass]异常：存档 JSON 损坏时不崩溃，降级为空数据并标记已恢复 ; consuming 1ms
+[Hypium][pass]异常：部分脏数据（未知底图/缺字段/非法坐标）被过滤，合法方案保留 ; consuming 2ms
+[Hypium][pass]异常：空存储首次启动得到空列表且不报错 ; consuming 2ms
+[Hypium]total cases:29;failure 0,error 0,pass 29; consuming 200ms
+OHOS_REPORT_RESULT: stream=Tests run: 29, Failure: 0, Error: 0, Pass: 29, Ignore: 0
